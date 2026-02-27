@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Timilpan</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f2f2f2;
+    color:#333;
+    scroll-behavior:smooth;
+}
+
+header{
+    background:#2d2d2d;
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+
+#logo{
+    width:200px;
+    height:200px;
+    background:white;
+    background-image:url("img cbt.webp");
+    background-size:cover;
+    background-position:center;
+    border-radius:20px;
+    border:4px solid #bfbfbf;
+    margin:auto;
+    margin-bottom:15px;
+    transition:0.5s;
+    cursor:pointer;
+}
+
+#logo:hover{
+    transform:rotate(10deg) scale(1.2);
+    box-shadow:0 0 35px white;
+}
+
+nav{
+    background:#4d4d4d;
+    padding:12px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+nav a{
+    color:white;
+    margin:15px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ccc;
+    transform:scale(1.1);
+}
+
+.contenedor{
+    padding:20px;
+}
+
+.seccion{
+    background:white;
+    padding:25px;
+    margin-bottom:30px;
+    border-left:6px solid #8c8c8c;
+    border-radius:10px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.8s;
+}
+
+.visible{
+    opacity:1 !important;
+    transform:translateY(0) !important;
+}
+
+.galeria img{
+    width:20%;
+    margin:10px;
+    border-radius:10px;
+    transition:0.4s;
+}
+
+.galeria img:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #bfbfbf;
+}
+
+button{
+    background:#2d2d2d;
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1a1a1a;
+    transform:scale(1.08);
+}
+
+.estrella{
+    font-size:30px;
+    cursor:pointer;
+    color:#aaa;
+}
+
+.estrella.seleccionada{
+    color:#ffd700;
+    transform:scale(1.3);
+}
+
+footer{
+    background:#333;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+iframe{
+    width:100%;
+    height:350px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div id="logo"></div>
+<h1>CBT Timilpan</h1>
+<h3>Centro de Bachillerato Tecnológico</h3>
+</header>
+
+<nav>
+<a href="#objetivo">Objetivo</a>
+<a href="#mision">Misión y Visión</a>
+<a href="#ubicacion">Ubicación</a>
+<a href="#info">Más Información</a>
+<a href="#galeria">Galería</a>
+<a href="#comentarios">Comentarios</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+<div class="contenedor">
+
+<div class="seccion" id="objetivo">
+<h2>Objetivo del CBT</h2>
+<p>Formar estudiantes con competencias tecnológicas y científicas para integrarse al campo laboral y continuar estudios superiores.</p>
+</div>
+
+<!-- NUEVA SECCIÓN MISIÓN VISIÓN -->
+<div class="seccion" id="mision">
+<h2>Misión</h2>
+<p>Brindar educación tecnológica de calidad que permita a los estudiantes desarrollar habilidades académicas y profesionales.</p>
+
+<h2>Visión</h2>
+<p>Ser una institución reconocida en la región por su excelencia educativa y formación integral.</p>
+
+<h2>Valores</h2>
+<ul>
+<li>Responsabilidad</li>
+<li>Respeto</li>
+<li>Compromiso</li>
+<li>Trabajo en equipo</li>
+<li>Honestidad</li>
+</ul>
+</div>
+
+<!-- NUEVA SECCIÓN UBICACIÓN -->
+<div class="seccion" id="ubicacion">
+<h2>Ubicación del CBT Timilpan</h2>
+<p>Barrio Segundo, Santiaguito Maxda, Timilpan, Estado de México.</p>
+
+
+<img src="C:\Users\DINO 19\Desktop\Nueva carpeta\Mapa.png">
+
+
+<!-- NUEVA SECCIÓN MÁS INFORMACIÓN -->
+<div class="seccion" id="info">
+<h2>Más Información</h2>
+
+<p>El CBT Timilpan ofrece carreras técnicas en áreas tecnológicas y administrativas, con talleres, laboratorios y actividades extracurriculares.</p>
+
+<img src="https://source.unsplash.com/600x400/?school" width="30%">
+<img src="https://source.unsplash.com/600x400/?students" width="30%">
+<img src="https://source.unsplash.com/600x400/?technology,education" width="30%">
+</div>
+
+<!-- GALERÍA -->
+<div class="seccion" id="galeria">
+<h2>Galería Tecnológica</h2>
+<input type="file" id="inputImagen" accept="image/*"><br><br>
+<input type="text" id="textoImagen" placeholder="Descripción"><br><br>
+<button onclick="agregarImagen()">Agregar imagen</button>
+<div class="galeria" id="galeriaContenido"></div>
+</div>
+
+<!-- COMENTARIOS -->
+<div class="seccion" id="comentarios">
+<h2>Califica esta página</h2>
+<div>
+<span class="estrella" onclick="seleccionarEstrella(1)">★</span>
+<span class="estrella" onclick="seleccionarEstrella(2)">★</span>
+<span class="estrella" onclick="seleccionarEstrella(3)">★</span>
+<span class="estrella" onclick="seleccionarEstrella(4)">★</span>
+<span class="estrella" onclick="seleccionarEstrella(5)">★</span>
+</div>
+
+<textarea id="comentarioTexto" rows="4" style="width:100%;" placeholder="Comentario..."></textarea><br><br>
+<button onclick="enviarComentario()">Enviar</button>
+<div id="comentariosLista"></div>
+</div>
+
+<!-- CONTACTO -->
+<div class="seccion" id="contacto">
+<h2>Contacto</h2>
+<p><strong>Dirección:</strong> Barrio Segundo, Santiaguito Maxda, Timilpan, México</p>
+<p><strong>Teléfono:</strong> 555-777-9999</p>
+<p><strong>Correo:</strong> contacto@cbttimilpan.edu.mx</p>
+</div>
+
+
+
+<script>
+const partes=document.querySelectorAll('.seccion');
+
+function mostrarSecciones(){
+partes.forEach(sec=>{
+const rect=sec.getBoundingClientRect();
+if(rect.top<window.innerHeight-50){
+sec.classList.add('visible');
+}
+});
+}
+
+window.addEventListener('scroll',mostrarSecciones);
+window.addEventListener('load',mostrarSecciones);
+
+function agregarImagen(){
+const fileInput=document.getElementById("inputImagen");
+const descripcion=document.getElementById("textoImagen").value;
+const galeria=document.getElementById("galeriaContenido");
+
+if(!fileInput.files[0]){
+alert("Selecciona una imagen.");
+return;
+}
+
+const reader=new FileReader();
+reader.onload=function(e){
+const div=document.createElement("div");
+div.innerHTML=`
+<img src="${e.target.result}">
+<p>${descripcion}</p>
+`;
+galeria.appendChild(div);
+}
+reader.readAsDataURL(fileInput.files[0]);
+}
+
+let estrellasSeleccionadas=0;
+
+function seleccionarEstrella(num){
+estrellasSeleccionadas=num;
+const estrellas=document.querySelectorAll(".estrella");
+estrellas.forEach((e,index)=>{
+e.classList.toggle("seleccionada",index<num);
+});
+}
+
+function enviarComentario(){
+const texto=document.getElementById("comentarioTexto").value;
+const lista=document.getElementById("comentariosLista");
+
+if(estrellasSeleccionadas===0||texto.trim()===""){
+alert("Agrega estrellas y comentario.");
+return;
+}
+
+const nuevoComentario=document.createElement("div");
+nuevoComentario.style.padding="10px";
+nuevoComentario.style.marginTop="10px";
+nuevoComentario.style.background="#f0f0f0";
+nuevoComentario.style.borderRadius="8px";
+
+nuevoComentario.innerHTML=`
+<p><strong>Calificación:</strong> ${"★".repeat(estrellasSeleccionadas)}</p>
+<p>${texto}</p>
+`;
+
+lista.appendChild(nuevoComentario);
+document.getElementById("comentarioTexto").value="";
+}
+</script>
+
+</body>
+</html>
